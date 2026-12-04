@@ -1,1 +1,65 @@
-const player=document.getElementById("player");async function buscar(){const q=document.getElementById('search').value||'gospel';const r=await fetch('https://de1.api.radio-browser.info/json/stations/search?limit=30&tag='+encodeURIComponent(q));const d=await r.json();const s=document.getElementById('stations');s.innerHTML='';d.forEach(x=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<h3>${x.name}</h3><p>${x.country}</p><button>Ouvir</button>`;c.querySelector('button').onclick=()=>{player.src=x.url_resolved;player.play();document.getElementById('playerBar').firstChild.textContent=x.name+' ';};s.appendChild(c);});}function toggleTheme(){document.body.classList.toggle('light')}if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js')}buscar();
+const player = document.getElementById("player");
+
+async function buscar(tag = null) {
+
+    const pesquisa =
+        tag ||
+        document.getElementById("search").value ||
+        "gospel";
+
+    const pais = document.getElementById("pais")
+        ? document.getElementById("pais").value
+        : "Brazil";
+
+    let url =
+        "https://de1.api.radio-browser.info/json/stations/search?" +
+        "hidebroken=true" +
+        "&limit=50" +
+        "&tag=" + encodeURIComponent(pesquisa);
+
+    if (pais) {
+        url += "&country=" + encodeURIComponent(pais);
+    }
+
+    const resposta = await fetch(url);
+    const radios = await resposta.json();
+
+    const stations = document.getElementById("stations");
+
+    stations.innerHTML = "";
+
+    radios.forEach(radio => {
+
+        const card = document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+            <h3>${radio.name}</h3>
+            <p>${radio.country || "Brasil"}</p>
+            <button>Ouvir</button>
+        `;
+
+        card.querySelector("button").onclick = () => {
+
+            player.src = radio.url_resolved;
+
+            player.play();
+
+            document.getElementById("playerBar").firstChild.textContent =
+                radio.name + " ";
+        };
+
+        stations.appendChild(card);
+    });
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+
+buscar("gospel");
