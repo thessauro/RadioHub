@@ -1,1 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🎼 HinoHub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Segoe UI,Arial,sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+header{
+    background:linear-gradient(90deg,#1e293b,#2563eb);
+    padding:20px;
+    text-align:center;
+}
+
+header h1{
+    margin-bottom:10px;
+}
+
+.barra-busca{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+input{
+    padding:12px;
+    width:300px;
+    border:none;
+    border-radius:8px;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.categorias{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    padding:15px;
+    justify-content:center;
+    background:#111827;
+}
+
+.resultados{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.card iframe{
+    width:100%;
+    height:220px;
+}
+
+.card h3{
+    padding:10px;
+}
+
+.card p{
+    padding:0 10px 10px 10px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎼 HinoHub</h1>
+
+<p>Hinos, Tocatas e Instrumentais</p>
+
+<div class="barra-busca">
+
+    <input
+        id="busca"
+        placeholder="Número do hino ou nome">
+
+    <button onclick="pesquisar()">
+        Buscar
+    </button>
+
+</div>
+
+</header>
+
+<div class="categorias">
+
+<button onclick="filtrar('sax')">🎷 Saxofone</button>
+<button onclick="filtrar('piano')">🎹 Piano</button>
+<button onclick="filtrar('ccb')">📖 Hinos CCB</button>
+<button onclick="filtrar('tocata')">🎵 Tocatas</button>
+<button onclick="mostrarTodos()">⭐ Todos</button>
+
+</div>
+
+<div id="resultados" class="resultados">
+</div>
+
+<footer>
+
+HinoHub © 2026
+
+</footer>
+
+<script>
+
+const videos = [
+
+{
+titulo:"Hino 76 - Piano",
+tipo:"piano ccb",
+youtube:"M7lc1UVf-VE"
+},
+
+{
+titulo:"Hino 212 - Saxofone",
+tipo:"sax ccb",
+youtube:"M7lc1UVf-VE"
+},
+
+{
+titulo:"Tocata Instrumental",
+tipo:"tocata",
+youtube:"M7lc1UVf-VE"
+}
+
+];
+
+function render(lista){
+
+const area =
+document.getElementById("resultados");
+
+area.innerHTML="";
+
+lista.forEach(v=>{
+
+area.innerHTML += `
+
+<div class="card">
+
+<iframe
+src="https://www.youtube.com/embed/${v.youtube}"
+title="${v.titulo}"
+allowfullscreen>
+</iframe>
+
+<h3>${v.titulo}</h3>
+
+<p>${v.tipo}</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+function pesquisar(){
+
+const termo =
+document.getElementById("busca")
+.value
+.toLowerCase();
+
+const filtrado =
+videos.filter(v =>
+v.titulo.toLowerCase().includes(termo) ||
+v.tipo.toLowerCase().includes(termo)
+);
+
+render(filtrado);
+
+}
+
+function filtrar(tipo){
+
+const filtrado =
+videos.filter(v =>
+v.tipo.includes(tipo)
+);
+
+render(filtrado);
+
+}
+
+function mostrarTodos(){
+
+render(videos);
+
+}
+
+render(videos);
+
+</script>
+
+</body>
+</html>
 
